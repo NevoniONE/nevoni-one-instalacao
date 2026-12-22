@@ -103,7 +103,9 @@ function Tentar($rotulo, [scriptblock]$acao) {
     return "$login".Trim()
   }
   function Repositorios {
-    $nomes = gh repo list $ORG --limit 100 --json name -q ".[].name" 2>$null
+    # Sem os arquivados: um módulo arquivado só aceita leitura, e o usuário que trabalhasse nele
+    # perderia o trabalho no envio (Qualidade, 22/12/2026, pasta nevoni-one-modulo-qualidade-antigo).
+    $nomes = gh repo list $ORG --limit 100 --no-archived --json name -q ".[].name" 2>$null
     return @($nomes | Where-Object { $_ -like "nevoni-one-modulo-*" })
   }
   function Usuario-EhAdministrador {
